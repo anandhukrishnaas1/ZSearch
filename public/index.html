@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zsearch — A blazing-fast search engine powered by inverted index and TF-IDF ranking. Search the web with precision.">
+  <meta name="theme-color" content="#202124">
+  <title>Zsearch — Search Engine</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ═══ HOME VIEW ═══ -->
+  <main id="home-view" class="view active">
+    <div class="home-container">
+      <!-- Logo -->
+      <div class="logo-container">
+        <h1 class="logo" id="main-logo">
+          <span class="logo-z">Z</span><span class="logo-s">s</span><span class="logo-e">e</span><span class="logo-a">a</span><span class="logo-r">r</span><span class="logo-c">c</span><span class="logo-h">h</span>
+        </h1>
+        <p class="logo-tagline">Precision search, powered by TF-IDF</p>
+      </div>
+
+      <!-- Search Bar -->
+      <form id="home-search-form" class="search-form" role="search" autocomplete="off">
+        <div class="search-bar-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            id="home-search-input"
+            class="search-input"
+            placeholder="Search the web..."
+            aria-label="Search query"
+            autofocus
+          >
+          <button type="button" id="home-clear-btn" class="clear-btn hidden" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+          <!-- Autocomplete dropdown -->
+          <div id="home-suggestions" class="suggestions-dropdown hidden"></div>
+        </div>
+
+        <div class="home-buttons">
+          <button type="submit" class="home-btn">Zsearch Search</button>
+          <button type="button" class="home-btn">I'm Feeling Lucky</button>
+        </div>
+      </form>
+
+      <!-- Quick Stats -->
+      <div id="home-stats" class="home-stats hidden"></div>
+
+      <!-- Keyboard hint -->
+      <div class="keyboard-hint" style="color: #9aa0a6; font-size: 0.875rem;">
+        Press <kbd style="background: #3c4043; padding: 2px 6px; border-radius: 4px; color: #e8eaed;">/</kbd> to focus search
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ RESULTS VIEW ═══ -->
+  <section id="results-view" class="view">
+    <!-- Top Bar -->
+    <header class="results-header">
+      <div class="results-header-top">
+        <!-- Click logo to go home -->
+        <a href="/" class="logo results-logo-text">
+          <span class="logo-z">Z</span><span class="logo-s">s</span><span class="logo-e">e</span><span class="logo-a">a</span><span class="logo-r">r</span><span class="logo-c">c</span><span class="logo-h">h</span>
+        </a>
+
+        <form id="results-search-form" class="results-search-form" role="search" autocomplete="off">
+          <div class="results-search-bar" style="position: relative;">
+            <input type="text" id="results-search-input" class="results-search-input" placeholder="Search the web..." autocomplete="off" spellcheck="false">
+            <button type="button" class="clear-btn" id="results-clear-btn" aria-label="Clear search" title="Clear (Esc)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <button type="submit" class="submit-btn" aria-label="Search" style="display:block; padding-left: 12px; border-left: 1px solid #5f6368; border-radius: 0; color: #8ab4f8; margin-left: 8px;">
+              <svg class="search-icon-sm" style="width: 20px; height: 20px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <!-- Autocomplete dropdown -->
+            <div id="results-suggestions" class="suggestions-dropdown hidden"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Search Tabs -->
+      <nav class="search-tabs">
+        <a class="tab active" data-tab="all">All</a>
+        <a class="tab" data-tab="images">Images</a>
+        <a class="tab" data-tab="videos">Videos</a>
+        <a class="tab" data-tab="maps">Maps</a>
+        <a class="tab" data-tab="news">News</a>
+        <a class="tab" data-tab="more">More</a>
+      </nav>
+    </header>
+
+    <!-- Results Content -->
+    <div class="results-content">
+      <!-- Results meta -->
+      <div id="results-meta" class="results-meta"></div>
+
+      <!-- Results list -->
+      <div id="results-list" class="results-list"></div>
+
+      <!-- Skeleton loader -->
+      <div id="results-skeleton" class="results-skeleton hidden" style="margin-left: 150px;">
+        <div class="skeleton-item" style="margin-bottom: 2rem;"><div class="skeleton-line" style="width: 40%; height: 14px; background: #3c4043; margin-bottom: 8px;"></div><div class="skeleton-line" style="width: 80%; height: 14px; background: #3c4043; margin-bottom: 8px;"></div><div class="skeleton-line" style="width: 60%; height: 14px; background: #3c4043;"></div></div>
+        <div class="skeleton-item" style="margin-bottom: 2rem;"><div class="skeleton-line" style="width: 35%; height: 14px; background: #3c4043; margin-bottom: 8px;"></div><div class="skeleton-line" style="width: 70%; height: 14px; background: #3c4043; margin-bottom: 8px;"></div><div class="skeleton-line" style="width: 55%; height: 14px; background: #3c4043;"></div></div>
+      </div>
+
+      <!-- No results -->
+      <div id="no-results" class="no-results hidden">
+        <h2>No results found</h2>
+        <p>Try different keywords or check your spelling</p>
+      </div>
+
+      <!-- Pagination -->
+      <nav id="pagination" class="pagination hidden" aria-label="Search results pages"></nav>
+    </div>
+  </section>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

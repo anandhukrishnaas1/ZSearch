@@ -1,0 +1,26 @@
+{
+  "name": "zsearch",
+  "version": "1.0.0",
+  "description": "A Google-like search engine with inverted index, TF-IDF ranking, multi-threaded crawler, and search API",
+  "main": "src/api/server.js",
+  "scripts": {
+    "start": "node src/api/server.js",
+    "dev": "node src/api/server.js",
+    "crawl": "node src/crawler/crawler.js"
+  },
+  "keywords": [
+    "search-engine",
+    "inverted-index",
+    "tfidf",
+    "crawler"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "duck-duck-scrape": "^2.2.7",
+    "express": "^4.21.0",
+    "googlethis": "^1.8.0"
+  }
+}
